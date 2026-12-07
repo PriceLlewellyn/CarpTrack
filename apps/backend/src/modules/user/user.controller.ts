@@ -7,7 +7,11 @@ export class UsersController {
   @UseGuards(JwtAuthGuard)
   @Get('me')
   getProfile(
-    @CurrentUser() user: { id: number; email: string; name: string | null },
+    @CurrentUser() user: { 
+      id: number;
+      email: string;
+      name: string | null 
+    },
   ) {
     return user;
   }
