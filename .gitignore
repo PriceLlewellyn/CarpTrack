@@ -52,6 +52,7 @@ Thumbs.db
 # --- Environment Variables ---
 # Never commit these!
 .env
+.env.docker
 .env.local
 .env.development.local
 .env.test.local

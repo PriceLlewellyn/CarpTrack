@@ -1,0 +1,65 @@
+services:
+  carptrack-db:
+    container_name: database
+    image: postgres:16-alpine
+    restart: always
+    env_file:
+      - .env.docker
+    enviroment:
+      - POSTGRES_USER=${DATABASE_USERNAME}
+      - POSTGRES_PASSWORD=${DATABASE_PASSWORD}
+      - POSTGRES_DB=${DATABASE_DB}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+    networks:
+      - carptrack-network
+
+  carptrack-backend:
+    container_name: backend
+    image: backend
+    build:
+      context: ./apps/backend
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env.docker
+    enviroment:
+      - PORT=3000
+      - NODE_ENV=development
+    command: npm run start:dev
+    depends_on:
+      postgres-db:
+        condition: service_healthy
+    networks:
+      - carptrack-network
+
+  carptrack-frontend:
+    container_name: frontend
+    image: frontend
+    build:
+      context: ./apps/frontend
+      dockerfile: Dockerfile
+    ports:
+      - "5173:5173"
+    depends_on:
+      - express-backend
+    env_file:
+      - .env.docker
+    networks:
+      - carptrack-network
+
+volumes:
+  pgdata:
+
+networks:
+  carptrack-network:
+    driver: bridge
