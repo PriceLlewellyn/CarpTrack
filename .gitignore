@@ -50,7 +50,6 @@ Thumbs.db
 .settings/
 
 # --- Environment Variables ---
-# Never commit these!
 .env
 .env.docker
 .env.local
