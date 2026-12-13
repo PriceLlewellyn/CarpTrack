@@ -1,11 +1,10 @@
-import { cn } from "cn"
 import { Button } from "../components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../components/ui/card"
 import { Field, FieldDescription, FieldGroup, FieldLabel } from "../components/ui/field"
 import { Input } from "../components/ui/input"
 import { useState } from "react"
 import type { SignUpFormDetails } from "../types/userSignUpTypes"
-import { signUp } from "../api/client/services/signUpService"
+import { useCreateUser } from "../hooks/useCreateUser"
 
 export function SignupForm({
 }: React.ComponentProps<"div">) {
@@ -21,10 +20,12 @@ export function SignupForm({
     setFormData(prevData => ({ ...prevData, [name]: value }))
   }
 
-  const handleSubmit = async (e: React.ChangeEvent<HTMLFormElement>) => {
+  const createuserMutation = useCreateUser()
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     try {
-      const response = await signUp(formData);
+      const response = await createuserMutation.mutateAsync(formData);
       console.log(response);
     } catch (error) {
       console.error(error);

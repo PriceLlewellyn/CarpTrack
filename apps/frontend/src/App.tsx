@@ -4,7 +4,7 @@ import { SignupForm } from './pages/signUpForm'
 function App() {
 
   return (
-    <SignupForm></SignupForm>
+      <SignupForm></SignupForm>
   )
 }
 
